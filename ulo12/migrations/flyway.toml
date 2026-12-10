@@ -1,0 +1,17 @@
+# Flyway configuration. Connection settings and role names come from compose.yml
+# as FLYWAY_* / FLYWAY_PLACEHOLDERS_* environment variables.
+#
+# Placeholders supplied by compose.yml: role_anonymous, role_admin
+# Use them in migrations as ${schema_fitpoint}, ${role_anonymous}, ...
+
+[flyway]
+locations = ["filesystem:/flyway/migrations"]
+
+# Run all pending migrations in one transaction: if one fails, none are applied.
+group = true
+
+# Never apply a migration numbered lower than the current version.
+outOfOrder = false
+
+[flyway.placeholders]
+schema_fitpoint = "fitpoint"
