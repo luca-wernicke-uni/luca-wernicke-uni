@@ -2,10 +2,12 @@
 -- Gym Management System - Constraints
 -- ============================================================
 
+SET search_path TO ${schema_fitpoint};
+
 ALTER TABLE members
     -- C-01
     ADD CONSTRAINT chk_members_status
-        CHECK (status IN ('active', 'inactive')),
+        CHECK (status IN ('active', 'inactive'));
 
 ALTER TABLE subscriptions
     -- C-02

@@ -1,11 +1,12 @@
 -- ============================================================
 -- Gym Management System - PostgreSQL DDL
 -- ============================================================
--- Dropping the Tables before starting with the resetup
--- of the Database
+-- All tables live in their own schema, which PostgREST exposes
+-- (PGRST_DB_SCHEMAS in compose.yml). To start over, rebuild the
+-- database with: docker compose down -v && docker compose up -d
 
-DROP SCHEMA IF EXISTS public CASCADE;
-CREATE SCHEMA IF NOT EXISTS public;
+CREATE SCHEMA ${schema_fitpoint};
+SET search_path TO ${schema_fitpoint};
 
 -- ============================================================
 

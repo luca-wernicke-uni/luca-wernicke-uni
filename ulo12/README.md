@@ -53,9 +53,10 @@ Migrations never create roles; they only `GRANT` privileges. Refer to roles and 
 
 Add files to `migrations/` named `V<n>__<description>.sql` (two underscores). Never edit a migration that has already run; add a new one instead.
 
-1. `V1__…`: create schema `${schema_fitpoint}` and the tables from the relational model.
-2. `V2__…`: grant `web_anon` (and later `fitpoint_admin`) access to the schema and tables.
-3. `V3__…`: seed data that matches the starting data in the test scenarios.
+1. `V1__DDL.sql`: creates schema `${schema_fitpoint}` and the tables from the relational model.
+2. `V2__constraints.sql`: adds the check constraints.
+3. `V3__grants.sql`: grants `web_anon` and `fitpoint_admin` access to the schema and tables.
+4. `V4__…`: seed data that matches the starting data in the test scenarios.
 
 ## Project structure
 
