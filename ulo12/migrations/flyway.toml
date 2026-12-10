@@ -14,4 +14,5 @@ group = true
 outOfOrder = false
 
 [flyway.placeholders]
-schema_fitpoint = "fitpoint"
+schema_gym = "gym"
+schema_auth = "basic_authentication"
