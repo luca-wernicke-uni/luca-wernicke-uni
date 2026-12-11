@@ -1,6 +1,6 @@
 # FitPoint Venlo REST API: PostgreSQL + Flyway + PostgREST.
 # Based on the ULO 1.2 course template, without Swagger UI.
-# Ports differ from the group project (5433/3000), so both stacks can run at once.
+# Ports: API on localhost:3000, PostgreSQL on localhost:5433.
 name: ulo12-fitpoint
 
 services:
@@ -24,7 +24,7 @@ services:
       JWT_SECRET: ${JWT_SECRET}
 
     ports:
-      - "127.0.0.1:5434:5432"
+      - "127.0.0.1:5433:5432"
 
     #command: postgres -c log_min_duration_statement=0  # <--- log every SQL query
 
@@ -73,7 +73,7 @@ services:
         condition: service_completed_successfully
 
     ports:
-      - "127.0.0.1:3001:3000"
+      - "127.0.0.1:3000:3000"
 
     environment:
       PGRST_DB_URI: postgres://${PGRST_DB_USER}:${PGRST_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}

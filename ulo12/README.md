@@ -8,19 +8,19 @@ A relational database for the FitPoint Venlo case, exposed as a REST API by [Pos
 ## Architecture
 
 ```text
-HTTP client ──REST──► PostgREST :3001 ──SQL──► PostgreSQL :5434
+HTTP client ──REST──► PostgREST :3000 ──SQL──► PostgreSQL :5433
                                                    ▲
                                     Flyway ────────┘ runs migrations/ on start-up
 ```
 
-Everything runs in Docker. The setup is based on the ULO 1.2 course template, without Swagger UI. The ports differ from the group project (5433/3000), so both stacks can run at the same time.
+Everything runs in Docker. The setup is based on the ULO 1.2 course template, without Swagger UI.
 
 ## Getting started
 
 ```bash
 cp .env.example .env        # then replace every change_me_… value
 docker compose up -d
-curl http://localhost:3001/ # OpenAPI description of the API
+curl http://localhost:3000/ # OpenAPI description of the API
 ```
 
 The first start creates the database roles (`db-setup/01-roles.sh`) and then runs Flyway.
